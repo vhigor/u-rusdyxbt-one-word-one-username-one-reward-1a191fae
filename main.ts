@@ -14,6 +14,11 @@ function assertValid(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
+  // The bounty asks for one word and nothing else, so any whitespace
+  // anywhere in the text (a space, a tab, a newline) disqualifies it.
+  if (/\s/.test(text)) {
+    throw new Error("entry must be a single word with no whitespace");
+  }
 }
 
 assertValid(username);
